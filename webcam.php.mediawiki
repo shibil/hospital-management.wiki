@@ -1,0 +1,129 @@
+
+    <?php       
+           include('hmscon.php');
+            $use="img/user.png";
+
+        /* processing page for form2.php*/
+        /* Receives  webcam submission and saves to local file. */
+        /* Make sure your directory has permission to write files as your web server user! */
+         $drive="uploads/";
+         $filename =$drive. date('YmdHis') .'b2hms'. '.jpg';
+         $result = file_put_contents( $filename, file_get_contents('php://input') );
+         if (!$result) {
+            print "ERROR: Failed to write data to $filename, check permissions\n";
+            exit();
+         }
+
+        $url = 'http://' . $_SERVER['HTTP_HOST'] . dirname($_SERVER['REQUEST_URI']) . '/' . $filename;
+
+
+
+
+    if (isset($_POST['approve'])) {
+         $id =$_POST ['hidden']      ;
+         $hidden1 =$_POST ['hidden1']      ;
+
+            $patient_name =$_POST ['name']      ;
+            $preferred_name  =$_POST  ['Preferred_name'] ;
+            $dob              = strtotime($_POST ['dob'] )   ;
+            $dob                =   date('Y-m-d', $dob);
+            $home              =$_POST ['home']    ;
+            $town              =$_POST ['town']   ;
+            $sex              =$_POST ['sex']   ;
+            $country           =$_POST ['country']    ;
+            $post_code         =$_POST ['post']  ;
+            $telephone         =$_POST ['telephone']  ;
+            $visited           =$_POST ['visit']   ;
+            $kin_name          =$_POST ['kin_name']    ;
+            $kin_relation      =$_POST ['kin_relation']    ;
+            $kin_address       =$_POST ['kin_address']  ;
+            $kin_contact_no    =$_POST ['contact_no']   ;
+            $funder            =$_POST ['funder']   ;
+            $nhs_no            =$_POST ['nhs']   ;
+            $ni_no            =$_POST ['ni_no']     ;
+            $gp               =$_POST ['gp']        ;
+            $practice         =$_POST ['practice']       ;
+            $gp_telephone     =$_POST ['gp_telephone']      ;
+            $gp_fax            =$_POST ['gp_fax']     ;
+            $medical_history  =$_POST ['autoexpanding1']   ;
+            $mental_history    =$_POST ['autoexpanding2']  ;
+            $behaviour_history =$_POST ['autoexpanding3'] ;
+            $medication_name   =$_POST ['med_name']  ;
+            $medication_dose    =$_POST ['dose'] ;
+            $medication_route   =$_POST ['route'] ;
+            $medication_frequency=$_POST ['frequency'] ;
+            $self_medication      =$_POST ['medicating'];
+            $notes               =$_POST ['notes'] ;
+            $action     = $_POST['action'];
+            $eid     = $_POST['id'];
+            $file=$_FILES['myFile']['tmp_name'];
+            if (!empty($file)) {
+                $myFile= addslashes(file_get_contents($_FILES['myFile']['tmp_name']));
+                $myFile_name= addslashes($_FILES['myFile']['name']);
+                move_uploaded_file($_FILES["myFile"]["tmp_name"],"uploads/". $_FILES["myFile"]["name"]);
+             }
+             $image=$myFile_name;
+             if($hidden1 !=''){
+                 $image=$hidden1;
+             }
+
+                              if($action=="insert"){
+                                            $sql = "INSERT INTO  `assesment` (`patient_name`, `preferred_name`, `dob`, `home`, `town`, `country`, `post_code`, `telephone`, `visited`, `kin_name`, `kin_relation`, `kin_address`, `kin_contact_no`, `funder`, `nhs_no`, `ni_no`, `gp`, `practice`, `gp_telephone`, `gp_fax`, `medical_history`, `mental_history`, `behaviour_history`, `medication_name`, `medication_dose`, `medication_route`, `medication_frequency`, `self_medication`, `notes`, `image`, `sex`) VALUES('$patient_name','$preferred_name','$dob','$home','$town','$country','$post_code','$telephone','$visited','$kin_name','$kin_relation','$kin_address','$kin_contact_no','$funder','$nhs_no','$ni_no','$gp','$practice','$gp_telephone','$gp_fax','$medical_history','$mental_history','$behaviour_history','$medication_name','$medication_dose','$medication_route','$medication_frequency','$self_medication','$notes','$image','$sex')";
+                            }
+                         $result=mysqli_query($dbcnx,$sql);
+                         header("Location:patient_assesment.php") ;
+
+    }
+
+ // if the user is disapproved
+    if (isset($_POST['disapprove'])) {
+        $id =$_POST ['hidden']      ;
+                            $patient_name =$_POST ['name']      ;
+                            $preferred_name  =$_POST  ['Preferred_name'] ;
+                             $dob              = strtotime($_POST ['dob'] )   ;
+
+                            $dob                =   date('Y-m-d', $dob);
+                            $home              =$_POST ['home']    ;
+                            $town              =$_POST ['town']   ;
+
+                            $sex              =$_POST ['sex']   ;
+                            $country           =$_POST ['country']    ;
+                            $post_code         =$_POST ['post']  ;
+                            $telephone         =$_POST ['telephone']  ;
+                            $visited           =$_POST ['visit']   ;
+                            $kin_name          =$_POST ['kin_name']    ;
+                            $kin_relation      =$_POST ['kin_relation']    ;
+                            $kin_address       =$_POST ['kin_address']  ;
+                            $kin_contact_no    =$_POST ['contact_no']   ;
+                            $funder            =$_POST ['funder']   ;
+                            $nhs_no            =$_POST ['nhs']   ;
+                            $ni_no            =$_POST ['ni_no']     ;
+                            $gp               =$_POST ['gp']        ;
+                            $practice         =$_POST ['practice']       ;
+                            $gp_telephone     =$_POST ['gp_telephone']      ;
+                            $gp_fax            =$_POST ['gp_fax']     ;
+                            $medical_history  =$_POST ['autoexpanding1']   ;
+                            $mental_history    =$_POST ['autoexpanding2']  ;
+                            $behaviour_history =$_POST ['autoexpanding3'] ;
+                            $medication_name   =$_POST ['med_name']  ;
+                            $medication_dose    =$_POST ['dose'] ;
+                            $medication_route   =$_POST ['route'] ;
+                            $medication_frequency=$_POST ['frequency'] ;
+                            $self_medication      =$_POST ['medicating'];
+                            $notes               =$_POST ['notes'] ;
+             $sql = "INSERT INTO  `rejected_queries` (`patient_name`, `preferred_name`, `dob`, `home`, `town`, `country`, `post_code`, `telephone`, `visited`, `kin_name`, `kin_relation`, `kin_address`, `kin_contact_no`, `funder`, `nhs_no`, `ni_no`, `gp`, `practice`, `gp_telephone`, `gp_fax`, `medical_history`, `mental_history`, `behaviour_history`, `medication_name`, `medication_dose`, `medication_route`, `medication_frequency`, `self_medication`, `notes`, `image`, `sex`) VALUES('$patient_name','$preferred_name','$dob','$home','$town','$country','$post_code','$telephone','$visited','$kin_name','$kin_relation','$kin_address','$kin_contact_no','$funder','$nhs_no','$ni_no','$gp','$practice','$gp_telephone','$gp_fax','$medical_history','$mental_history','$behaviour_history','$medication_name','$medication_dose','$medication_route','$medication_frequency','$self_medication','$notes','$hidden1','$sex')";
+             $exec= mysqli_query($dbcnx,"UPDATE `tbl_enquiry`SET `status` = '2'  WHERE `id` = '$id'");
+
+
+             $result=mysqli_query($dbcnx,$sql);
+             //if(!$result){echo$filename;}
+
+            header("Location:patient_assesment.php") ;
+
+
+    }
+
+//print the captured image url to the front end
+        print "$url\n";
+
+?>
