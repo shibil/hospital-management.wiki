@@ -1,9 +1,5 @@
-Welcome to the hospital-management wiki!
-This is the front end to capture user details
 
-<?php  
-/*********************************************************************************************
-Date:   08-07-2015
+<!--Date:   08-07-2015
 Program Name  :form2.php
 Purpose :should be able to enter patient details for patient assesment
 Requirement ID: Not Available
@@ -11,16 +7,8 @@ Creation Date   :
 Created By    : Shibil samad
 Last Modified By    :Shibil samad
 Modification Date :08-07-2015
-Change Request/Bug Nos:B2HMS_M1_01
-********************************************************************************************/
-  	$id=$_GET['id'];
-    $status=$_GET['status'];
-	if(!$id){
-		include('ss.php');
-	}else{
-		include('hmscon.php');
-	}
-?>
+Change Request/Bug Nos:B2HMS_M1_01-->
+  	
  <!DOCTYPE html>
 
 <!--[if IEMobile 7]><html class='no-js iem7 oldie'><![endif]-->
@@ -129,6 +117,15 @@ Change Request/Bug Nos:B2HMS_M1_01
 
                   <div class='three-columns' >
                      <?php
+
+                     	$id=$_GET['id'];
+   						 $status=$_GET['status'];
+						if(!$id){
+							include('ss.php');
+						}else{
+							include('hmscon.php');
+						}
+
 	                     //B2HMS_M1_02 incorporated $status variable to recieve the database operation from front end//
 			             if(!$status){
 				      		$query="SELECT * FROM tbl_enquiry where id='$id'";
